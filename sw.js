@@ -1,5 +1,5 @@
 /* çevrimdışı açılma: dosyalar sürümlü saklanır, sayfa önce internetten denenir. Oyuncunun kaydına dokunmaz. */
-const AD = 'ucbeyi-b0cb960443', L = ['./','manifest.webmanifest','ikon-192.png','ikon-512.png'];
+const AD = 'ucbeyi-00290940c2', L = ['./','manifest.webmanifest','ikon-192.png','ikon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(AD).then(c => Promise.all(L.map(u => c.add(u).catch(() => { })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(q => q.startsWith('ucbeyi-') && q !== AD).map(q => caches.delete(q)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
